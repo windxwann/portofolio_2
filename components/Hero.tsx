@@ -1,17 +1,10 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Download, MapPin } from "lucide-react";
+import { ArrowRight, Download, MapPin } from "lucide-react";
 
 export default function Hero() {
   const scrollToProjects = () => {
     const el = document.getElementById("projects");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
-  const scrollToAbout = () => {
-    const el = document.getElementById("about");
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     }
@@ -27,15 +20,13 @@ export default function Hero() {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background to-transparent" />
 
       {/* Main Container */}
-      <div className="relative mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
+      <div className="relative mx-auto w-full max-w-7xl px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
           {/* Left Column: Identity, Bio & CTAs */}
           <div className="relative z-10 lg:col-span-7 xl:col-span-7">
             {/* Meta tag */}
             <div className="gsap-hero-badge flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.22em] text-muted sm:text-[11px]">
               <span className="h-1.5 w-1.5 bg-ink" />
-              <span>Portfolio</span>
-              <span className="h-px w-8 bg-line sm:w-12" />
               <span className="text-ink">Hello, I&apos;m</span>
             </div>
 
@@ -48,7 +39,7 @@ export default function Hero() {
 
             {/* Subtitle / Roles */}
             <div className="gsap-hero-title mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.2em] sm:text-xs">
-              <span className="text-ink">Front-End Developer</span>
+              <span className="font-semibold text-ink">Front-End Developer</span>
               <span className="text-line">/</span>
               <span className="text-muted">Web Enthusiast</span>
             </div>
@@ -61,9 +52,13 @@ export default function Hero() {
             </p>
 
             {/* Location & Availability Status */}
-            <div className="gsap-hero-desc mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:text-[11px]">
-              <MapPin className="h-3.5 w-3.5 text-ink" />
-              <span>Banjar, West Java, Indonesia</span>
+            <div className="gsap-hero-desc mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:text-[11px]">
+              <div className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5 text-ink" />
+                <span>Banjar, West Java, Indonesia</span>
+              </div>
+              <span className="h-1.5 w-1.5 bg-ink" />
+              <span className="text-ink/80">Open to learn & collaborate.</span>
             </div>
 
             {/* Action buttons */}
@@ -87,7 +82,7 @@ export default function Hero() {
             </div>
 
             {/* Bottom Copyright line with subtle divider */}
-            <div className="mt-12 hidden items-center gap-4 pt-4 sm:flex">
+            <div className="mt-14 hidden items-center gap-4 pt-4 sm:flex">
               <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted/80">
                 © 2026 Ridwan Sahidi Nugraha. All rights reserved.
               </span>
@@ -95,69 +90,52 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: Freeform Portrait Cutout & Harmonized Circle Backdrop */}
+          {/* Right Column: Hero Visual Mockup Composition */}
           <div className="relative flex items-center justify-center lg:col-span-5 xl:col-span-5">
-            {/* Ambient Aura Glow behind the circle */}
+            {/* Ambient Aura Glow behind the figure */}
             <div
-              className="pointer-events-none absolute h-[320px] w-[320px] rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-400/5 sm:h-[380px] sm:w-[380px] lg:h-[420px] lg:w-[420px]"
+              className="pointer-events-none absolute h-[340px] w-[340px] rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-400/10 sm:h-[440px] sm:w-[440px]"
               aria-hidden="true"
             />
 
-            {/* Outer Orbital Ring */}
+            {/* Orbital Ring behind figure */}
             <div
-              className="pointer-events-none absolute h-[340px] w-[340px] rounded-full border border-line/70 dark:border-line/40 sm:h-[400px] sm:w-[400px] lg:h-[450px] lg:w-[450px]"
+              className="pointer-events-none absolute h-[320px] w-[320px] rounded-full border border-line/80 dark:border-line/50 sm:h-[420px] sm:w-[420px] lg:h-[480px] lg:w-[480px]"
               aria-hidden="true"
             />
 
-            {/* Inner Circle Stage / Backdrop — Centered Circular Showcase */}
-            <div
-              className="relative flex h-[280px] w-[280px] items-center justify-center overflow-hidden rounded-full border border-line bg-surface/75 shadow-inner dark:bg-surface/40 sm:h-[330px] sm:w-[330px] lg:h-[370px] lg:w-[370px]"
-            >
-              {/* Subtle dot grid inside the circle disk */}
-              <div className="pointer-events-none absolute inset-0 rounded-full dot-grid opacity-60" />
-
-              {/* The Portrait Cutout Figure — perfectly centered & proportioned inside the circle */}
-              <div className="gsap-hero-visual relative z-10 flex items-center justify-center pt-2">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/profile-cutout.png"
-                  alt="Ridwan Sahidi Nugraha"
-                  className="h-[230px] w-auto max-w-none object-contain drop-shadow-lg transition-transform duration-500 ease-out hover:scale-105 sm:h-[270px] lg:h-[310px]"
-                />
-              </div>
+            {/* The Cutout Portrait */}
+            <div className="gsap-hero-visual relative z-10 flex items-center justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/profile-cutout.png"
+                alt="Ridwan Sahidi Nugraha"
+                className="h-[340px] w-auto max-w-none object-contain drop-shadow-2xl transition-transform duration-500 ease-out hover:scale-[1.02] sm:h-[420px] lg:h-[490px]"
+              />
             </div>
 
-            {/* Floating 'Available for Collaboration' badge */}
-            <div className="gsap-floating-element absolute -top-4 right-0 z-20 flex items-center gap-2 border border-ink bg-ink px-3 py-1.5 font-mono text-[9px] uppercase tracking-[0.16em] text-background hard-shadow-sm sm:-top-6 sm:right-2">
-              <span className="h-1.5 w-1.5 animate-pulse bg-background" />
-              Available for collaboration
+            {/* Floating 'Available for Collaboration' badge (top right) */}
+            <div className="gsap-floating-element absolute -top-4 right-2 z-20 flex items-center gap-2 border border-ink bg-ink px-3 py-1.5 font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-background hard-shadow-sm sm:-top-8 sm:right-4">
+              <span className="h-1.5 w-1.5 bg-background" />
+              <span>Available for collaboration</span>
             </div>
 
-            {/* Decorative Sparkle Star */}
-            <div className="gsap-floating-element pointer-events-none absolute right-2 top-20 z-20 hidden text-ink/70 sm:block lg:right-4 lg:top-24">
+            {/* Sparkle Star on the orbit (right side) */}
+            <div className="gsap-floating-element pointer-events-none absolute right-2 top-24 z-20 text-ink/80 sm:right-0 sm:top-28">
               <svg
-                className="h-5 w-5"
+                className="h-5 w-5 sm:h-6 sm:w-6"
                 viewBox="0 0 24 24"
                 fill="currentColor"
                 aria-hidden="true"
               >
-                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+                <path d="M12 0L14.2 9.8L24 12L14.2 14.2L12 24L9.8 14.2L0 12L9.8 9.8L12 0Z" />
               </svg>
             </div>
-            {/* Decorative Solid Square Accent */}
-            <div className="gsap-floating-element pointer-events-none absolute right-12 top-1/2 z-20 hidden h-2 w-2 bg-ink sm:block lg:right-14" />
+
+            {/* Floating solid black square accent */}
+            <div className="gsap-floating-element pointer-events-none absolute -right-2 top-1/2 z-20 hidden h-2.5 w-2.5 bg-ink sm:block lg:right-2" />
           </div>
         </div>
-      </div>
-
-      {/* Far Right: Vertical Scroll to Discover Indicator */}
-      <div className="absolute bottom-8 right-6 z-20 hidden flex-col items-center gap-3 lg:flex">
-        <span
-          className="font-mono text-[9px] uppercase tracking-[0.28em] text-muted"
-          style={{ writingMode: "vertical-rl" }}
-        >
-          Scroll to discover
-        </span>
       </div>
     </section>
   );
